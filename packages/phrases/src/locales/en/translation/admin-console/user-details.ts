@@ -21,7 +21,6 @@ const user_details = {
   },
   tab_settings: 'Settings',
   tab_roles: 'Roles',
-  tab_sessions: 'Sessions',
   tab_logs: 'User logs',
   tab_organizations: 'Organizations',
   authentication: 'Authentication',

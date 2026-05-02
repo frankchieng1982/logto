@@ -164,9 +164,6 @@ function UserDetails() {
             <TabNavItem href={`/users/${data.id}/${UserDetailsTabs.Roles}`}>
               {t('user_details.tab_roles')}
             </TabNavItem>
-            <TabNavItem href={`/users/${data.id}/${UserDetailsTabs.Sessions}`}>
-              {t('user_details.tab_sessions')}
-            </TabNavItem>
             <TabNavItem href={`/users/${data.id}/${UserDetailsTabs.Logs}`}>
               {t('user_details.tab_logs')}
             </TabNavItem>

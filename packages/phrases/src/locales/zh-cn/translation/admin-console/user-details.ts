@@ -21,7 +21,6 @@ const user_details = {
   },
   tab_settings: '设置',
   tab_roles: '用户角色',
-  tab_sessions: '会话',
   tab_logs: '用户日志',
   tab_organizations: '组织',
   authentication: '认证',

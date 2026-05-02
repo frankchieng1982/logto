@@ -129,3 +129,14 @@ export const normalizeActiveSessionRows = (
     };
   });
 };
+
+export const sortSessionsByLastActive = (sessions: GetUserSessionsResponse['sessions']) => {
+  return [...sessions].sort((a, b) => (b.payload.loginTs ?? 0) - (a.payload.loginTs ?? 0));
+};
+
+export const getRecentSessions = (
+  sessions: GetUserSessionsResponse['sessions'],
+  maxCount: number
+) => {
+  return sortSessionsByLastActive(sessions).slice(0, maxCount);
+};
