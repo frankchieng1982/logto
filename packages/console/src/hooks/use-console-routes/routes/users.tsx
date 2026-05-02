@@ -8,6 +8,7 @@ const UserDetails = safeLazy(async () => import('@/pages/UserDetails'));
 const UserLogs = safeLazy(async () => import('@/pages/UserDetails/UserLogs'));
 const UserOrganizations = safeLazy(async () => import('@/pages/UserDetails/UserOrganizations'));
 const UserRoles = safeLazy(async () => import('@/pages/UserDetails/UserRoles'));
+const UserSessions = safeLazy(async () => import('@/pages/UserDetails/UserSessions'));
 const UserSettings = safeLazy(async () => import('@/pages/UserDetails/UserSettings'));
 const Users = safeLazy(async () => import('@/pages/Users'));
 const SocialIdentityDetails = safeLazy(
@@ -30,6 +31,7 @@ export const users: RouteObject = {
         { index: true, element: <Navigate replace to={UserDetailsTabs.Settings} /> },
         { path: UserDetailsTabs.Settings, element: <UserSettings /> },
         { path: UserDetailsTabs.Roles, element: <UserRoles /> },
+        { path: UserDetailsTabs.Sessions, element: <UserSessions /> },
         { path: UserDetailsTabs.Logs, element: <UserLogs /> },
         { path: UserDetailsTabs.Organizations, element: <UserOrganizations /> },
       ],

@@ -26,6 +26,7 @@ export enum WebhookDetailsTabs {
 export enum UserDetailsTabs {
   Settings = 'settings',
   Roles = 'roles',
+  Sessions = 'sessions',
   Logs = 'logs',
   Organizations = 'organizations',
 }

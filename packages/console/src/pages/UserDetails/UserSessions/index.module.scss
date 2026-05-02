@@ -1,0 +1,23 @@
+@use '@/scss/underscore' as _;
+
+.sessions {
+  flex: 1;
+  margin-bottom: _.unit(6);
+  overflow-y: auto;
+
+  .empty {
+    padding: _.unit(8);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .deviceLink {
+    all: unset;
+    cursor: pointer;
+    color: var(--color-link);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
