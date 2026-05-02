@@ -5,3 +5,13 @@
   font: var(--font-body-2);
   margin-bottom: _.unit(1);
 }
+
+.deviceLink {
+  all: unset;
+  cursor: pointer;
+  color: var(--color-link);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

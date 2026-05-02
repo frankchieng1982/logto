@@ -12,6 +12,13 @@ type UserSessionTableRow = {
   location?: string;
 };
 
+export type UserActiveSessionTableRow = {
+  sessionId: string;
+  device?: string;
+  ip?: string;
+  lastActiveAt?: number;
+};
+
 type SessionWithLastSubmission = Pick<GetUserSessionResponse, 'lastSubmission'>;
 
 type ParsedUserAgentInfo = {
@@ -106,4 +113,30 @@ export const normalizeSessionRows = (
       location: normalized.location,
     };
   });
+};
+
+export const normalizeActiveSessionRows = (
+  sessions: GetUserSessionsResponse['sessions']
+): UserActiveSessionTableRow[] => {
+  return sessions.map<UserActiveSessionTableRow>((session) => {
+    const normalized = getSessionDisplayInfo(session);
+
+    return {
+      sessionId: session.payload.uid,
+      device: normalized.name,
+      ip: normalized.ip,
+      lastActiveAt: session.payload.loginTs,
+    };
+  });
+};
+
+export const sortSessionsByLastActive = (sessions: GetUserSessionsResponse['sessions']) => {
+  return [...sessions].sort((a, b) => (b.payload.loginTs ?? 0) - (a.payload.loginTs ?? 0));
+};
+
+export const getRecentSessions = (
+  sessions: GetUserSessionsResponse['sessions'],
+  maxCount: number
+) => {
+  return sortSessionsByLastActive(sessions).slice(0, maxCount);
 };
